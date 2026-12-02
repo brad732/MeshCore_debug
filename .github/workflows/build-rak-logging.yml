@@ -1,0 +1,30 @@
+name: Build RAK repeater with packet logging
+on:
+  workflow_dispatch:
+    inputs:
+      ref: room-server-v1.18.0
+        description: "Tag to build (e.g. the 1.18 repeater tag)"
+        required: true
+      env_name: RAK_3401_repeater
+        description: "PlatformIO environment (from variants/rak3401/platformio.ini)"
+        required: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -U platformio
+      - name: Build
+        env:
+          ENV_NAME: ${{ inputs.env_name }}
+          PLATFORMIO_BUILD_FLAGS: "-D MESH_PACKET_LOGGING=1"
+        run: pio run -e "$ENV_NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ inputs.env_name }}
+          path: .pio/build/${{ inputs.env_name }}/firmware.zip
