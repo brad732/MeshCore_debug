@@ -2,10 +2,10 @@ name: Build RAK repeater with packet logging
 on:
   workflow_dispatch:
     inputs:
-      ref: repeater-v1.18.0
+      ref:
         description: "Tag to build (e.g. the 1.18 repeater tag)"
         required: true
-      env_name: RAK_3401_repeater
+      env_name:
         description: "PlatformIO environment (from variants/rak3401/platformio.ini)"
         required: true
 jobs:
