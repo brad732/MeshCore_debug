@@ -2,7 +2,7 @@ name: Build RAK repeater with packet logging
 on:
   workflow_dispatch:
     inputs:
-      ref: room-server-v1.18.0
+      ref: repeater-v1.18.0
         description: "Tag to build (e.g. the 1.18 repeater tag)"
         required: true
       env_name: RAK_3401_repeater
